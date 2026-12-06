@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Mira and the Lantern of Tides</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #141824; }
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #game { width: min(100vw, 160vh); height: min(100vh, 62.5vw); display: block; touch-action: none; }
+  #title-chip {
+    position: fixed; top: 14px; left: 16px; z-index: 5;
+    font: bold 15px Georgia, serif; color: #ffe9a8; letter-spacing: 0.04em;
+    background: rgba(20, 16, 10, 0.72); padding: 8px 14px; border-radius: 8px;
+    border: 1px solid rgba(232, 182, 76, 0.5);
+  }
+  #hint {
+    position: fixed; top: 14px; right: 16px; z-index: 5;
+    font: 13px Georgia, serif; color: #cfc8b8;
+    background: rgba(20, 16, 10, 0.6); padding: 8px 12px; border-radius: 8px;
+  }
+  #bottom-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+    display: flex; gap: 14px; align-items: stretch;
+    padding: 12px 16px 14px;
+    background: linear-gradient(to top, rgba(12, 10, 8, 0.94), rgba(12, 10, 8, 0.55) 78%, transparent);
+  }
+  #dialogue {
+    flex: 1; min-height: 74px; padding: 12px 18px;
+    background: rgba(24, 18, 12, 0.88); border: 1px solid #8a5a33; border-radius: 10px;
+    color: #f2e8d0; font: 17px/1.45 Georgia, serif;
+  }
+  #dialogue.hidden { visibility: hidden; }
+  #speaker { display: block; font: bold 13px Georgia, serif; color: #e8b64c; letter-spacing: 0.06em; margin-bottom: 4px; }
+  #inventory { display: flex; gap: 10px; align-items: stretch; }
+  .slot {
+    width: 108px; min-height: 74px; padding: 8px 6px 6px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    background: rgba(24, 18, 12, 0.88); border: 2px dashed #6b5a44; border-radius: 10px;
+    color: #8a7a5e; font: 12px Georgia, serif; cursor: default;
+  }
+  .slot.held { border-style: solid; border-color: #8a5a33; color: #f2e8d0; cursor: pointer; }
+  .slot.selected { border-color: #e8b64c; box-shadow: 0 0 0 2px rgba(232, 182, 76, 0.55); color: #ffe9a8; }
+  .slot .glyph { display: block; line-height: 0; }
+  .slot-label { text-align: center; }
+  #ending {
+    position: fixed; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center;
+    background: rgba(10, 12, 24, 0.55); cursor: pointer;
+  }
+  #ending.hidden { display: none; }
+  #ending-card {
+    max-width: 620px; padding: 34px 44px; text-align: center;
+    background: rgba(20, 18, 26, 0.94); border: 2px solid #e8b64c; border-radius: 14px;
+    color: #f2e8d0; font: 18px/1.55 Georgia, serif;
+  }
+  #ending-card h1 { margin: 0 0 10px; font-size: 30px; color: #ffd97a; }
+  #ending-card p { margin: 6px 0; }
+  #ending-card .again { margin-top: 16px; font-size: 14px; color: #c9a86a; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" aria-label="Mira and the Lantern of Tides: click the desk, the shelf and the lamp room door to light the lighthouse lamp"></canvas>
+</div>
+<div id="title-chip">MIRA AND THE LANTERN OF TIDES</div>
+<div id="hint">Click to walk &middot; Tab cycles hotspots &middot; 1 / 2 picks an item</div>
+<div id="bottom-bar">
+  <div id="dialogue" role="status"><span id="speaker"></span><span id="line"></span></div>
+  <div id="inventory" aria-label="Inventory"></div>
+</div>
+<div id="ending" class="hidden">
+  <div id="ending-card">
+    <h1>The light is lit</h1>
+    <p id="ending-line"></p>
+    <p class="again">Click anywhere to play again — a new evening, the same dark lamp.</p>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
